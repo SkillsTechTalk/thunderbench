@@ -2,8 +2,8 @@
   "date": "2026-11-28",
   "node": "22.23.1",
   "python": "3.14",
-  "compiler": "1.7.0",
-  "from": "the published npm package",
+  "compiler": "2.0.0",
+  "from": "a ThunderLang checkout",
   "pairs": {
     "ran": true,
     "programs": [
@@ -412,9 +412,9 @@
     "cases": [
       {
         "name": "banker",
-        "why": "Python round() rounds halves to even; Thunder rounds half up",
+        "why": "Python round() rounds halves to even; Thunder rounds halves away from zero",
         "marked": true,
-        "core": "To banker:\n  Receive x\n  # Not translated (line 2): Python round() rounds halves to even; Thunder rounds half up\n  Stop with \"Line 2 of the Python was not translated: return round(x)\""
+        "core": "To banker:\n  Receive x\n  # Not translated (line 2): Python round() rounds halves to even; Thunder rounds halves away from zero\n  Stop with \"Line 2 of the Python was not translated: return round(x)\""
       },
       {
         "name": "floor_div",
@@ -455,8 +455,21 @@
     ]
   },
   "roundTrip": {
-    "ran": false,
-    "reason": "needs a ThunderLang checkout: node run.mjs --thunderlang <dir> (git clone https://github.com/SkillsTechTalk/thunderlang)"
+    "ran": true,
+    "total": 20,
+    "exact": 19,
+    "picked": {
+      "functions": 19,
+      "same": 19,
+      "inputs": 53,
+      "inputsSame": 53
+    },
+    "made": {
+      "functions": 11,
+      "same": 11,
+      "inputs": 134,
+      "inputsSame": 134
+    }
   },
   "targets": {
     "ran": true,
@@ -597,10 +610,62 @@
   },
   "write": {
     "ran": false,
-    "reason": "needs a ThunderLang checkout: node run.mjs --thunderlang <dir> (git clone https://github.com/SkillsTechTalk/thunderlang)"
+    "reason": "needs --corpus <dir> (it clones a pinned public repository there)"
   },
   "speed": {
-    "ran": false,
-    "reason": "needs a ThunderLang checkout: node run.mjs --thunderlang <dir> (git clone https://github.com/SkillsTechTalk/thunderlang)"
+    "ran": true,
+    "node": "22.23.1",
+    "runs": 5,
+    "results": [
+      {
+        "label": "Node itself (node -e 0)",
+        "ok": true,
+        "bestMs": 21,
+        "medianMs": 22,
+        "cpuMs": 10
+      },
+      {
+        "label": "thunder --version",
+        "ok": true,
+        "bestMs": 32,
+        "medianMs": 33,
+        "cpuMs": 20
+      },
+      {
+        "label": "thunder check (a mission)",
+        "ok": true,
+        "bestMs": 52,
+        "medianMs": 53,
+        "cpuMs": 40
+      },
+      {
+        "label": "thunder run (Core, Thunder engine)",
+        "ok": true,
+        "bestMs": 51,
+        "medianMs": 52,
+        "cpuMs": 40
+      },
+      {
+        "label": "thunder test (Core, Thunder engine)",
+        "ok": true,
+        "bestMs": 62,
+        "medianMs": 77,
+        "cpuMs": 60
+      },
+      {
+        "label": "thunder read (Python, 4 lines)",
+        "ok": true,
+        "bestMs": 70,
+        "medianMs": 73,
+        "cpuMs": 60
+      },
+      {
+        "label": "thunder read (Go, 4,300 lines)",
+        "ok": true,
+        "bestMs": 144,
+        "medianMs": 147,
+        "cpuMs": 230
+      }
+    ]
   }
 }
