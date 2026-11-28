@@ -1,0 +1,17 @@
+{
+  "name": "thunderbench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open benchmark for Thunder: the same programs in Thunder and Python, honesty about what Thunder cannot say, and every result published.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "bench": "node run.mjs"
+  },
+  "dependencies": {
+    "@skillstech/thunderlang": "1.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
